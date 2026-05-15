@@ -4,259 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>المستشار عبدالحميد أحمد | المحامي</title>
-    <!-- الروابط الخارجية -->
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <!-- الروابط الخارجية للخطوط والأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;600;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --gold: #D4AF37; 
-            --navy-dark: #0a0f18; 
-            --navy-light: #121b2b; 
-            --white: #f8f9fa;
-            --glass-bg: rgba(18, 27, 43, 0.6);
-            --glass-border: rgba(212, 175, 55, 0.15);
-            --transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-
-        body {
-            margin: 0; padding: 0;
-            background-color: var(--navy-dark);
-            color: var(--white);
-            font-family: 'Cairo', sans-serif;
-            line-height: 1.7;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* هالات الإضاءة المتحركة في الخلفية */
-        .glow-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            z-index: 0;
-            animation: floatOrb 12s infinite ease-in-out alternate;
-            pointer-events: none;
-        }
-        .orb-1 { width: 40vw; height: 40vw; background: rgba(212, 175, 55, 0.08); top: -10%; right: -10%; }
-        .orb-2 { width: 50vw; height: 50vw; background: rgba(10, 30, 70, 0.3); bottom: 20%; left: -20%; animation-delay: -5s; }
-        .orb-3 { width: 30vw; height: 30vw; background: rgba(212, 175, 55, 0.05); top: 50%; right: 10%; animation-delay: -2s; }
-
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(30px, 50px) scale(1.1); }
-        }
-
-        h1, h2, h3, .poem, .nav-logo b, .section-title { font-family: 'Amiri', serif; }
-        
-        /* كل المحتوى لازم يكون فوق الإضاءة */
-        section, nav { position: relative; z-index: 1; }
-
-        /* 1. Navbar */
-        nav {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px 5%; 
-            background: rgba(10, 15, 24, 0.7);
-            border-bottom: 1px solid var(--glass-border);
-            position: sticky; top: 0; z-index: 1000;
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            transition: var(--transition);
-        }
-
-        .nav-logo b { font-size: 1.3rem; color: var(--gold); display: block; line-height: 1.2; text-shadow: 0 2px 10px rgba(212,175,55,0.3); }
-        .nav-logo span { font-size: 0.85rem; color: #a0aec0; display: block; margin-top: 2px; }
-
-        .btn-whatsapp-top {
-            background: transparent; color: var(--gold);
-            padding: 8px 22px; border-radius: 30px;
-            border: 1px solid var(--gold);
-            text-decoration: none; font-weight: 600;
-            font-size: 0.95rem;
-            transition: var(--transition);
-            display: flex; align-items: center; gap: 8px;
-            position: relative; overflow: hidden;
-        }
-        .btn-whatsapp-top::before {
-            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.2), transparent);
-            transition: left 0.5s ease;
-        }
-        .btn-whatsapp-top:hover::before { left: 100%; }
-        .btn-whatsapp-top:hover { 
-            background: var(--gold); color: var(--navy-dark); 
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
-        }
-
-        /* 2. Hero Section */
-        .hero {
-            min-height: 85vh; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; text-align: center;
-            background: linear-gradient(to bottom, rgba(10, 15, 24, 0.4), rgba(10, 15, 24, 0.95));
-            padding: 40px 20px;
-        }
-
-        .img-frame {
-            width: clamp(180px, 35vw, 240px); height: clamp(180px, 35vw, 240px);
-            border-radius: 20px; border: 2px solid rgba(212, 175, 55, 0.6);
-            object-fit: cover; object-position: top;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(212, 175, 55, 0.2);
-            margin-bottom: 30px; transition: var(--transition); cursor: pointer;
-        }
-        .img-frame:hover { 
-            transform: translateY(-10px) scale(1.02); 
-            border-radius: 50%; 
-            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.5); 
-            border-color: var(--gold);
-        }
-
-        .hero h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); color: var(--gold); margin: 0; text-shadow: 0 5px 20px rgba(0,0,0,0.8); }
-        .hero .legal-title { 
-            font-size: clamp(1.3rem, 4vw, 1.8rem); color: #e2e8f0; margin-top: 15px; 
-            font-family: 'Amiri', serif; letter-spacing: 2px;
-            display: inline-block; border-bottom: 1px solid var(--gold); padding-bottom: 5px;
-        }
-        .hero p { color: #cbd5e1; font-size: 1.15rem; max-width: 600px; margin-top: 20px; }
-
-        /* 3. سكشن بيت الشعر */
-        .poem-container { 
-            padding: 80px 10%; background: var(--glass-bg); 
-            backdrop-filter: blur(10px);
-            text-align: center; position: relative;
-            border-top: 1px solid var(--glass-border);
-            border-bottom: 1px solid var(--glass-border);
-        }
-        .poem { 
-            font-size: clamp(1.5rem, 5vw, 2.5rem); color: var(--gold); 
-            line-height: 2.2; transition: var(--transition);
-            display: inline-block; cursor: default;
-        }
-        .poem:hover { text-shadow: 0 0 20px rgba(212, 175, 55, 0.4); transform: scale(1.02); }
-
-        /* 4. المؤهلات */
-        .qualifications {
-            padding: 100px 8%; display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 35px;
-        }
-        .q-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            padding: 45px 30px; border-radius: 20px;
-            border: 1px solid var(--glass-border);
-            border-bottom: 3px solid transparent;
-            transition: var(--transition); text-align: center;
-        }
-        .q-card:hover { 
-            transform: translateY(-15px); 
-            border-bottom: 3px solid var(--gold); 
-            background: rgba(212, 175, 55, 0.05);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6); 
-        }
-        .q-card i { font-size: 2.8rem; color: var(--gold); margin-bottom: 25px; display: block; transition: transform 0.4s ease; }
-        .q-card:hover i { transform: scale(1.1) rotate(5deg); }
-        .q-card h4 { font-size: 1.6rem; color: var(--white); margin: 0 0 15px 0; }
-        .q-card p { font-size: 1.1rem; color: #a0aec0; margin: 0; }
-
-        /* 5. الاختصاصات والخدمات */
-        .section-title { 
-            text-align: center; color: var(--gold); font-size: clamp(2.2rem, 6vw, 3.2rem); 
-            margin: 60px 0 50px; text-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
-        .services-container {
-            padding: 0 8% 100px; display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;
-        }
-        .service-card {
-            background: var(--glass-bg); padding: 40px 35px; border-radius: 20px;
-            border: 1px solid var(--glass-border); 
-            transition: var(--transition); text-align: right;
-            backdrop-filter: blur(10px);
-        }
-        .service-card:hover { 
-            transform: translateY(-10px); 
-            border-color: rgba(212, 175, 55, 0.4);
-            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.1); 
-        }
-        .service-card i { font-size: 2.4rem; color: var(--gold); margin-bottom: 20px; transition: var(--transition); }
-        .service-card:hover i { transform: translateX(-10px); }
-        .service-card h3 { font-size: 1.5rem; color: var(--white); margin-bottom: 12px; font-weight: 700; }
-        .service-card p { color: #94a3b8; font-size: 1rem; line-height: 1.7; margin: 0; }
-
-        /* 6. تواصل المحامي */
-        .lawyer-contact-hub {
-            padding: 80px 5%; background: linear-gradient(to top, #05080d, var(--navy-dark)); 
-            text-align: center; border-top: 1px solid var(--glass-border);
-        }
-        .contact-actions { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 30px;}
-        .action-link { 
-            color: #cbd5e1; font-size: 2.2rem; transition: var(--transition); 
-            background: var(--glass-bg); width: 70px; height: 70px; 
-            display: flex; align-items: center; justify-content: center; border-radius: 50%;
-            border: 1px solid var(--glass-border);
-        }
-        .action-link:hover { color: var(--gold); transform: translateY(-8px); border-color: var(--gold); box-shadow: 0 10px 20px rgba(212,175,55,0.2); }
-        
-        .direct-call-pill {
-            display: flex; align-items: center; gap: 15px; background: var(--gold); padding: 15px 40px; border-radius: 50px;
-            color: var(--navy-dark); text-decoration: none; font-weight: 900; transition: var(--transition);
-            font-size: 1.2rem; box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
-        }
-        .direct-call-pill:hover { background: var(--white); transform: scale(1.05) translateY(-5px); box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5); }
-
-        /* 7. الإهداء والمدح */
-        .dedication-footer {
-            padding: 100px 10%; text-align: center;
-            background: #030508; position: relative; overflow: hidden;
-        }
-        .eng-frame {
-            width: 140px; height: 140px; border-radius: 50%; border: 2px dashed var(--gold);
-            padding: 6px; margin-bottom: 25px; object-fit: cover; transition: var(--transition);
-        }
-        .eng-frame:hover { transform: rotate(10deg) scale(1.1); border-style: solid; box-shadow: 0 0 40px rgba(212, 175, 55, 0.3); }
-        .praise-text { 
-            max-width: 800px; margin: 30px auto 0; color: #94a3b8; font-size: 1.15rem; 
-            line-height: 2; font-weight: 300;
-        }
-
-        /* 8. سكشن التسويق */
-        .marketing-section {
-            background: #020305; padding: 70px 20px; text-align: center; 
-            border-top: 1px solid rgba(212, 175, 55, 0.1);
-        }
-        .promo-tag { color: var(--gold); font-size: 1.5rem; font-weight: 700; margin-bottom: 15px; display: block; font-family: 'Amiri', serif;}
-        .btn-engineer {
-            background: #25d366; color: white; padding: 15px 35px; border-radius: 50px;
-            text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 12px;
-            transition: var(--transition); margin-top: 20px; font-size: 1.05rem;
-        }
-        .btn-engineer:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4); background: #20b858;}
-
-        /* --- Scroll Reveal Classes --- */
-        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        /* تأخير تدريجي للكروت */
-        .delay-1 { transition-delay: 0.1s; }
-        .delay-2 { transition-delay: 0.2s; }
-        .delay-3 { transition-delay: 0.3s; }
-
-        @media (max-width: 768px) {
-            nav { padding: 15px 4%; }
-            .hero h1 { font-size: 2.2rem; }
-            .direct-call-pill { width: 100%; justify-content: center; }
-            .action-link { width: 60px; height: 60px; font-size: 1.8rem; }
-        }
-    </style>
+    <!-- ربط ملف الستايل الخارجي -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- الهالات المضيئة في الخلفية -->
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <div class="glow-orb orb-3"></div>
-
     <nav>
-        <div class="nav-right" style="display: flex; align-items: center; gap: 15px;">
-            <i class="fa-solid fa-scale-balanced" style="color: var(--gold); font-size: 1.6rem; animation: floatOrb 3s infinite alternate;"></i>
+        <div class="nav-right">
+            <i class="fa-solid fa-scale-balanced" style="color: var(--gold); font-size: 1.5rem;"></i>
             <div class="nav-logo">
                 <b>أ.عبدالحميد أحمد</b>
                 <span>المحامي</span>
@@ -265,99 +23,73 @@
         <a href="https://wa.me/201069632307" class="btn-whatsapp-top"><i class="fa-brands fa-whatsapp"></i> تواصل الآن</a>
     </nav>
 
-    <section class="hero reveal">
-        <img src="lawyer-profile.jpg" class="img-frame reveal delay-1" alt="المستشار عبدالحميد أحمد">
-        <h1 class="reveal delay-2">المستشار عبدالحميد أحمد</h1>
-        <div class="legal-title reveal delay-3">المحامي</div>
-        <p class="reveal delay-3">باحث ماجستير في القانون العام | مجمع محاكم المنيا</p>
+    <section class="hero">
+        <img src="lawyer-profile.jpg" class="img-frame" alt="المستشار عبدالحميد أحمد">
+        <h1>المستشار عبدالحميد أحمد</h1>
+        <div class="legal-title">المحامي</div>
+        <p style="margin-top: 20px;">باحث ماجستير في القانون العام | مجمع محاكم المنيا</p>
     </section>
 
-    <section class="poem-container reveal">
+    <section class="poem-container">
         <div class="poem">
-            إِذا نَطَقَ المُحامي كانَ حَقّاً<br>يُبَدِّدُ ظُلمَةَ الظُّلمِ العَمياءِ<br>
-            سِلاحُكَ مَنطِقٌ وَالحَقُّ دَومًا<br>كَنورِ الشَّمسِ في كَبِدِ السَّماءِ
+            "إِذا نَطَقَ المُحامي كانَ حَقّاً .. يُبَدِّدُ ظُلمَةَ الظُّلمِ العَمياءِ<br>
+            سِلاحُكَ مَنطِقٌ وَالحَقُّ دَومًا .. كَنورِ الشَّمسِ في كَبِدِ السَّماءِ"
         </div>
     </section>
 
     <section class="qualifications">
-        <div class="q-card reveal delay-1">
+        <div class="q-card">
             <i class="fa-solid fa-user-graduate"></i>
             <h4>المؤهل</h4>
             <p>ليسانس حقوق جامعة أسيوط.</p>
         </div>
-        <div class="q-card reveal delay-2">
+        <div class="q-card">
             <i class="fa-solid fa-briefcase"></i>
             <h4>الخبرة</h4>
             <p>ممارسة عملية مكثفة في المرافعة وصياغة المذكرات القانونية والطعون.</p>
         </div>
-        <div class="q-card reveal delay-3">
+        <div class="q-card">
             <i class="fa-solid fa-award"></i>
             <h4>الترشح</h4>
             <p>مرشح لعضوية مجلس نقابة محاميين المنيا (مقعد الشباب) 2026.</p>
         </div>
     </section>
 
-    <h2 class="section-title reveal">الاختصاصات والخدمات القانونية</h2>
+    <h2 class="section-title">الاختصاصات والخدمات القانونية</h2>
     <div class="services-container">
-        <div class="service-card reveal delay-1"><i class="fa-solid fa-gavel"></i><h3>الجنايات والجنح</h3><p>دفاع رصين في كافة قضايا الجنايات والجنح والطعون الجنائية.</p></div>
-        <div class="service-card reveal delay-2"><i class="fa-solid fa-building-columns"></i><h3>مجلس الدولة</h3><p>متخصص في منازعات القضاء الإداري والتظلمات الوظيفية.</p></div>
-        <div class="service-card reveal delay-3"><i class="fa-solid fa-file-signature"></i><h3>القضايا المدنية</h3><p>نزاعات الملكية، العقود، وقضايا التعويضات بشتى أنواعها.</p></div>
-        <div class="service-card reveal delay-1"><i class="fa-solid fa-users-rays"></i><h3>قضايا الأسرة</h3><p>الأحوال الشخصية، المواريث، وكل ما يخص شؤون محاكم الأسرة.</p></div>
-        <div class="service-card reveal delay-2"><i class="fa-solid fa-briefcase"></i><h3>القضايا التجارية</h3><p>تأسيس الشركات، منازعات الشيكات، والتمثيل القانوني للمؤسسات.</p></div>
-        <div class="service-card reveal delay-3"><i class="fa-solid fa-hand-holding-heart"></i><h3>الاستشارات</h3><p>صياغة العقود بمهنية تضمن كامل الحقوق وتقديم الحلول القانونية.</p></div>
+        <div class="service-card"><i class="fa-solid fa-gavel"></i><h3>الجنايات والجنح</h3><p>دفاع رصين في كافة قضايا الجنايات والجنح والطعون الجنائية.</p></div>
+        <div class="service-card"><i class="fa-solid fa-building-columns"></i><h3>مجلس الدولة</h3><p>متخصص في منازعات القضاء الإداري والتظلمات الوظيفية.</p></div>
+        <div class="service-card"><i class="fa-solid fa-file-signature"></i><h3>القضايا المدنية</h3><p>نزاعات الملكية، العقود، وقضايا التعويضات بشتى أنواعها.</p></div>
+        <div class="service-card"><i class="fa-solid fa-users-rays"></i><h3>قضايا الأسرة</h3><p>الأحوال الشخصية، المواريث، وكل ما يخص شؤون محاكم الأسرة.</p></div>
+        <div class="service-card"><i class="fa-solid fa-briefcase"></i><h3>القضايا التجارية</h3><p>تأسيس الشركات، منازعات الشيكات، والتمثيل القانوني للمؤسسات.</p></div>
+        <div class="service-card"><i class="fa-solid fa-hand-holding-heart"></i><h3>الاستشارات</h3><p>صياغة العقود بمهنية تضمن كامل الحقوق وتقديم الحلول القانونية.</p></div>
     </div>
 
-    <section class="lawyer-contact-hub reveal">
-        <div style="color: #a0aec0; margin-bottom: 25px; font-size: 1.15rem;"><i class="fa-solid fa-map-location-dot" style="color: var(--gold); margin-left: 8px;"></i> المنيا - ملوي - قرية الروضة</div>
+    <section class="lawyer-contact-hub">
+        <div style="color: #aaa; margin-bottom: 25px;"><i class="fa-solid fa-map-location-dot"></i> المنيا - ملوي - قرية الروضة</div>
         <div class="contact-actions">
-            <a href="https://www.facebook.com/share/1C7k9MhmoS/" target="_blank" class="action-link"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.facebook.com/share/1C7k9MhmoS/" target="_blank" class="action-link"><i class="fa-brands fa-facebook"></i></a>
             <a href="https://wa.me/201069632307" target="_blank" class="action-link"><i class="fa-brands fa-whatsapp"></i></a>
             <a href="https://maps.app.goo.gl/hX8fdgMTaYdqjHNq9" target="_blank" class="action-link"><i class="fa-solid fa-location-dot"></i></a>
             <a href="tel:01069632307" class="direct-call-pill"><i class="fa-solid fa-phone-volume"></i><span>01069632307</span></a>
         </div>
     </section>
 
-    <section class="dedication-footer reveal">
+    <section class="dedication-footer">
         <img src="engineer-signature.jpg" class="eng-frame" alt="المهندس عمرو عثمان">
-        <div style="font-family: 'Amiri', serif; color: var(--gold); font-size: 2rem; margin-top: 15px;">هدية وتقدير من المهندس عمرو عثمان<br>إلى المستشار عبدالحميد بك أحمد</div>
+        <div style="font-family: 'Amiri', serif; color: var(--gold); font-size: 1.8rem;">هدية وتقدير من المهندس عمرو عثمان<br>إلى المستشار عبدالحميد بك أحمد</div>
         <div class="praise-text">
             تحية إجلال وتقدير لقامة قانونية شامخة، عُرف بمواقفه المشرفة وتاريخه النبيل في إعلاء كلمة الحق ونصرة المظلوم. رمزٌ للنزاهة والوقار، وبصمةٌ مضيئة في محراب العدالة، دُمتَ ذخراً للمحاماة ومنارةً يقتدي بها جيل الشباب.
         </div>
     </section>
 
-    <section class="marketing-section reveal">
+    <section class="marketing-section">
         <span class="promo-tag">هل ترغب في تحويل هويتك المهنية إلى واجهة رقمية مشرفة؟</span>
-        <p style="margin-bottom: 25px; color: #94a3b8; font-size: 1.1rem;">نصمم لأصحاب النخبة والمهن الرفيعة بروتفوليو احترافي بلمسة هندسية متفردة تجذب لك أرقى العملاء.</p>
-        
-        <a href="https://wa.me/201018622861" class="btn-engineer"><i class="fa-brands fa-whatsapp"></i> تواصل مع المهندس عمرو عثمان: 01018622861</a>
-        
-        <p style="margin-top: 40px; opacity: 0.3; font-size: 0.85rem; letter-spacing: 1px;">© 2026 OTHMAN VENTURES - PRESTIGE DIGITAL EXPERIENCE</p>
+        <p style="margin-bottom: 25px; opacity: 0.8; font-size: 1.1rem;">نصمم لأصحاب النخبة والمهن الرفيعة بروتفوليو احترافي بلمسة هندسية متفردة تجذب لك أرقى العملاء.</p>
+        <!-- تم تحديث الرابط والرقم هنا بنجاح -->
+        <a href="https://wa.me/201009694831" class="btn-engineer"><i class="fa-brands fa-whatsapp"></i> تواصل مع المهندس عمرو عثمان: 01009694831</a>
+        <p style="margin-top: 40px; opacity: 0.2; font-size: 0.8rem;">© 2026 OTHMAN VENTURES - PRESTIGE DIGITAL EXPERIENCE</p>
     </section>
 
-    <!-- كود الجافاسكريبت لحركات التمرير (Scroll Animations) -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15
-            };
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        // اختياري: لو عايز الحركة تحصل مرة واحدة بس وقت النزول
-                        // observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-
-            const revealElements = document.querySelectorAll('.reveal');
-            revealElements.forEach(el => {
-                observer.observe(el);
-            });
-        });
-    </script>
 </body>
 </html>
